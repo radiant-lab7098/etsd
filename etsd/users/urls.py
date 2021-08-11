@@ -18,5 +18,5 @@ def any_permission_required(*args):
 
 
 urlpatterns = [
-    path("", login_required(views.UserListView.as_view()), name="user_list"),
+    path("", any_permission_required("core.admin")(views.UserListView.as_view()), name="user_list"),
 ]
